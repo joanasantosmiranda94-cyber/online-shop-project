@@ -1,0 +1,99 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Entre Fios</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+</head>
+<body class="is-preload">
+
+    <!-- Wrapper -->
+    <div id="wrapper">
+
+        <!-- Header -->
+        <header id="header">
+            <h1><a href="{{ url_for('home') }}">Entre fios</a></h1>
+            <nav class="links">
+                {% if not current_user.is_authenticated %}
+                <ul>
+                    <li><a href="{{ url_for('login') }}">Login</a></li>
+                    <li><a href="{{ url_for('register') }}">Register</a></li>
+                </ul>
+                {% else %}
+                <ul>
+                    <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                </ul>
+                {% endif %}
+            </nav>
+            <nav class="main">
+                <ul>
+                    <li class="search">
+                        <a class="fa-shopping-bag" href="{{ url_for('cart') }}">Cart</a>
+                    </li>
+                    <li class="menu">
+                        <a class="fa-bars" href="#menu">Menu</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Menu -->
+        <section id="menu">
+            <section>
+                <form class="search" method="get" action="#">
+                    <input type="text" name="query" placeholder="Search" />
+                </form>
+            </section>
+        </section>
+
+        <!-- Main -->
+        <div id="main">
+
+            {% for product in products %}
+            <article class="post">
+                <header>
+                    <div class="title">
+                        <h2><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h2>
+                        <p>{{ product.description[:100] }}{% if product.description|length > 100 %}...{% endif %}</p>
+                    </div>
+
+                </header>
+                <a href="{{ url_for('product_detail', product_id=product.id) }}" class="image featured">
+                    <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}" style="width: 400px; height: auto"/>
+                </a>
+                <p>{{ product.description[:200] }}{% if product.description|length > 200 %}...{% endif %}</p>
+                <footer>
+                    <ul class="actions">
+                        <li><a href="{{ url_for('product_detail', product_id=product.id) }}" class="button large">View Product</a></li>
+                    </ul>
+                </footer>
+            </article>
+            {% endfor %}
+
+
+
+        </div>
+
+        <!-- Sidebar -->
+        <section id="sidebar">
+            <section id="intro">
+                <a href="#" class="logo"><img src="{{ url_for('static', filename='images/avatar.jpg') }}" alt="" class="logo-large"/></a>
+                <header>
+                    <h2>Entre fios</h2>
+                    <p>Pequenas peças, feitas com carinho e atenção a cada ponto.</p>
+                </header>
+            </section>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/browser.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/breakpoints.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/util.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
